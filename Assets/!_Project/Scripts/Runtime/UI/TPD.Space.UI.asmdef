@@ -1,0 +1,16 @@
+{
+    "name": "TPD.Space.UI",
+    "rootNamespace": "TPD.Space.UI",
+    "references": [
+        "TPD.Space.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

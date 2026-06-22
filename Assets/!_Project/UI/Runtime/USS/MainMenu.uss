@@ -1,0 +1,26 @@
+:root {
+    --primary-color: rgb(50, 150, 255);
+    --title-size: 32px;
+    --subtitle-size: 16px;
+    --container-padding: 24px;
+}
+
+.container {
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--container-padding);
+}
+
+.title {
+    font-size: var(--title-size);
+    color: white;
+    -unity-font-style: bold;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: var(--subtitle-size);
+    color: rgb(200, 200, 200);
+}
