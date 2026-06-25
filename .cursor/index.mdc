@@ -2,21 +2,21 @@
 alwaysApply: true
 ---
 
-# Unity 6.2 Project Rules
+# Unity 6.5 Project Rules
 
 ## Project Overview
 
-This project uses Unity 6.2 (LTS 2025) with modern systems and architectural approaches.
+This project uses Unity 6.5 with modern systems and architectural approaches.
 
 ## Tech Stack
 
-- **Unity Version**: 6.2 LTS (2025)
+- **Unity Version**: 6.5 (6000.5)
 - **C# Version**: 12.0
 - **Rendering Pipeline**: URP (Universal Render Pipeline)
 - **Input System**: New Input System (InputSystem package)
 - **UI Framework**: UI Toolkit (not UGUI)
 - **Asset Management**: Addressables
-- **Multiplayer**: Netcode for GameObjects
+- **Multiplayer**: Netcode for GameObjects + Unity Multiplayer Services (`com.unity.services.multiplayer`)
 - **Testing**: Unity Test Framework
 
 ## Architectural Principles

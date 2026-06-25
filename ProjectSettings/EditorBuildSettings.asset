@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/!_Project/Scenes/Test/TestBootstrap.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Game/Scenes/Bootstrap.unity
+    guid: d4e5f6a7b8c90123456789abcdef0123
+  - enabled: 1
+    path: Assets/Game/Scenes/Menus/MenuMain.unity
+    guid: e5f6a7b8c901234567890abcdef01234
+  - enabled: 1
+    path: Assets/Game/Scenes/Levels/SpaceStation.unity
+    guid: 50eb649993494d74682879db6f3cf77e
+  - enabled: 1
+    path: Assets/Game/Scenes/Levels/Game.unity
+    guid: e764e7d1b47883f4e9b581cdb4461aad
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

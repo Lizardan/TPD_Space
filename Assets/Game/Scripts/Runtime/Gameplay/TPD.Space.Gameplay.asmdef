@@ -1,0 +1,20 @@
+{
+    "name": "TPD.Space.Gameplay",
+    "rootNamespace": "TPD.Space.Gameplay",
+    "references": [
+        "TPD.Space.Core",
+        "Unity.Netcode.Runtime",
+        "Unity.Netcode.Components",
+        "Unity.Collections",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

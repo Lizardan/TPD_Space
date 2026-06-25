@@ -1,0 +1,186 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Game/UI/Runtime/USS/MainMenu.uss?fileID=7433441132597879392&amp;guid=1acfc5dc15fdcab4eba470a43ae3aa07&amp;type=3#MainMenu"/>
+    <Style src="project://database/Assets/Game/UI/Runtime/USS/MultiplayerLobby.uss?fileID=7433441132597879392&amp;guid=a7b3c4d5e6f708192a3b4c5d6e7f8091&amp;type=3#MultiplayerLobby"/>
+    <Style src="project://database/Assets/Game/UI/Runtime/USS/NetworkStatusHud.uss?fileID=7433441132597879392&amp;guid=f5a6b7c8d9ea0718293a4b5c6d7e8f05&amp;type=3#NetworkStatusHud"/>
+    <ui:VisualElement name="menu-root" picking-mode="Position" class="menu-root">
+        <ui:VisualElement name="background" class="background">
+            <ui:VisualElement class="bg-deep"/>
+            <ui:VisualElement name="bg-stars" class="bg-stars"/>
+            <ui:VisualElement name="bg-grid" class="bg-grid"/>
+            <ui:VisualElement name="bg-grid-glow" class="bg-grid-glow"/>
+            <ui:VisualElement name="bg-orb-cyan" class="bg-orb bg-orb-cyan"/>
+            <ui:VisualElement name="bg-orb-amber" class="bg-orb bg-orb-amber"/>
+            <ui:VisualElement name="bg-scanlines" class="bg-scanlines"/>
+            <ui:VisualElement class="bg-vignette"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="menu-frame" picking-mode="Ignore">
+            <ui:VisualElement class="menu-frame-corner menu-frame-corner-tl"/>
+            <ui:VisualElement class="menu-frame-corner menu-frame-corner-tr"/>
+            <ui:VisualElement class="menu-frame-corner menu-frame-corner-bl"/>
+            <ui:VisualElement class="menu-frame-corner menu-frame-corner-br"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="menu-chrome" picking-mode="Ignore">
+            <ui:VisualElement class="telemetry telemetry-left">
+                <ui:Label text="HULL INTEGRITY  98.2%" class="telemetry-line"/>
+                <ui:Label text="REACTOR CORE    NOMINAL" class="telemetry-line"/>
+                <ui:Label text="NAV ARRAY       ONLINE" class="telemetry-line"/>
+                <ui:Label text="SHIELD GRID     STANDBY" class="telemetry-line"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="telemetry telemetry-right">
+                <ui:Label text="VELOCITY   0.00 c" class="telemetry-line"/>
+                <ui:Label text="ALTITUDE   412 km" class="telemetry-line"/>
+                <ui:Label text="HEADING    247.3°" class="telemetry-line"/>
+                <ui:Label text="TEMP EXT   -182°C" class="telemetry-line"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-reticle"/>
+            <ui:Label text="[ LINK ESTABLISHED ]  LATENCY 12ms  //  NODE: ORBIT-7  //  SHIP: TPD-01" class="status-bar"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="menu-layout" class="menu-layout">
+            <ui:VisualElement name="menu-columns-row" class="menu-columns-row">
+                <ui:VisualElement name="menu-column" class="menu-column">
+                    <ui:VisualElement name="cockpit-console" class="cockpit-console">
+                        <ui:VisualElement class="console-corner console-corner-tl"/>
+                        <ui:VisualElement class="console-corner console-corner-tr"/>
+                        <ui:VisualElement class="console-corner console-corner-bl"/>
+                        <ui:VisualElement class="console-corner console-corner-br"/>
+                        <ui:VisualElement class="console-header">
+                            <ui:Label text="BRIDGE // COMMAND NODE" class="console-header-text"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="title-block" class="title-block">
+                            <ui:Label text="SYS//BOOT SEQUENCE" class="title-tag"/>
+                            <ui:Label name="title-logo" text="TPD &lt;color=#00F0FF&gt;SPACE&lt;/color&gt;" enable-rich-text="true" class="title-logo"/>
+                            <ui:VisualElement class="title-line"/>
+                            <ui:Label text="COCKPIT INTERFACE v3.1 // AUTHORIZED" class="title-sub"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="menu-buttons" class="menu-buttons">
+                            <ui:Button name="btn-new-game" text="Новая игра" class="menu-btn"/>
+                            <ui:Button name="btn-multiplayer" text="Игра по сети" class="menu-btn"/>
+                            <ui:Button name="btn-settings" text="Настройки" class="menu-btn"/>
+                            <ui:Button name="btn-exit" text="Выход" class="menu-btn menu-btn-danger"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="pilot-column" class="pilot-column">
+                    <ui:VisualElement name="pilot-block" class="pilot-console">
+                        <ui:VisualElement class="console-corner console-corner-tl"/>
+                        <ui:VisualElement class="console-corner console-corner-tr"/>
+                        <ui:VisualElement class="console-corner console-corner-bl"/>
+                        <ui:VisualElement class="console-corner console-corner-br"/>
+                        <ui:VisualElement class="pilot-header">
+                            <ui:Label text="PILOT // PROFILE NODE" class="console-header-text"/>
+                        </ui:VisualElement>
+                        <ui:Label text="АВАТАР ПИЛОТА" class="pilot-section-label"/>
+                        <ui:VisualElement name="pilot-preview-frame" class="pilot-preview-frame">
+                            <ui:Image name="pilot-preview-image" class="pilot-preview-image"/>
+                        </ui:VisualElement>
+                        <ui:Label text="ФОРМА ТЕЛА" class="pilot-section-label"/>
+                        <ui:VisualElement class="pilot-shape-row">
+                            <ui:Button name="btn-shape-cube" text="Куб" class="pilot-shape-btn pilot-shape-selected"/>
+                            <ui:Button name="btn-shape-sphere" text="Шар" class="pilot-shape-btn pilot-shape-btn-last"/>
+                        </ui:VisualElement>
+                        <ui:Label text="ПОЗЫВНОЙ ПИЛОТА" class="pilot-section-label"/>
+                        <ui:TextField name="field-nickname" max-length="16" class="nickname-field" placeholder-text="Пилот"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="settings-overlay" picking-mode="Position" class="settings-overlay settings-hidden">
+            <ui:VisualElement name="settings-backdrop" class="settings-backdrop"/>
+            <ui:VisualElement name="settings-panel" class="settings-panel">
+                <ui:VisualElement class="console-corner console-corner-tl"/>
+                <ui:VisualElement class="console-corner console-corner-tr"/>
+                <ui:VisualElement class="console-corner console-corner-bl"/>
+                <ui:VisualElement class="console-corner console-corner-br"/>
+                <ui:VisualElement class="settings-header">
+                    <ui:Label text="НАСТРОЙКИ" class="settings-title"/>
+                    <ui:Label text="BRIDGE CONFIG // AUDIO &amp; DISPLAY" class="settings-subtitle"/>
+                    <ui:VisualElement class="settings-title-line"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="settings-body">
+                    <ui:VisualElement class="settings-row">
+                        <ui:Label text="ОБЩАЯ ГРОМКОСТЬ" class="settings-label"/>
+                        <ui:Slider name="slider-master" low-value="0" high-value="100" value="80" class="settings-slider"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="settings-row">
+                        <ui:Label text="МУЗЫКА" class="settings-label"/>
+                        <ui:Slider name="slider-music" low-value="0" high-value="100" value="70" class="settings-slider"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="settings-row">
+                        <ui:Label text="ЭФФЕКТЫ" class="settings-label"/>
+                        <ui:Slider name="slider-sfx" low-value="0" high-value="100" value="85" class="settings-slider"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="settings-row settings-row-toggle">
+                        <ui:Label text="ПОЛНЫЙ ЭКРАН" class="settings-label"/>
+                        <ui:Toggle name="toggle-fullscreen" class="settings-toggle"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="settings-footer">
+                    <ui:Button name="btn-close-settings" text="Закрыть" class="menu-btn menu-btn-small"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="multiplayer-overlay" picking-mode="Position" class="multiplayer-overlay multiplayer-hidden">
+            <ui:VisualElement name="multiplayer-backdrop" class="settings-backdrop"/>
+            <ui:VisualElement name="multiplayer-panel" class="multiplayer-panel">
+                <ui:VisualElement class="mp-corner mp-corner-tl"/>
+                <ui:VisualElement class="mp-corner mp-corner-tr"/>
+                <ui:VisualElement class="mp-corner mp-corner-bl"/>
+                <ui:VisualElement class="mp-corner mp-corner-br"/>
+                <ui:VisualElement class="multiplayer-header">
+                    <ui:Label text="СЕТЕВОЙ УЗЕЛ" class="mp-kicker"/>
+                    <ui:Label text="ИГРА ПО СЕТИ" class="multiplayer-title"/>
+                    <ui:Label text="Введите код друга или оставьте поле пустым" class="mp-lead"/>
+                    <ui:VisualElement class="multiplayer-title-line"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="multiplayer-body">
+                    <ui:VisualElement name="lobby-menu-view" class="lobby-view-visible">
+                        <ui:VisualElement class="mp-actions">
+                            <ui:Label name="label-lobby-hint" text="Оставьте поле пустым — будет создана новая игра" class="mp-hint mp-hint-create"/>
+                            <ui:TextField name="field-join-code" max-length="8" class="lobby-code-field" placeholder-text="XXXXXX"/>
+                            <ui:Button name="btn-create-game" text="Создать игру" class="menu-btn mp-mode-create"/>
+                            <ui:Button name="btn-lobby-back" text="Назад" class="menu-btn mp-btn-back"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="lobby-room-view" class="lobby-view-hidden">
+                        <ui:VisualElement class="mp-section">
+                            <ui:Label text="КОД ДЛЯ ДРУЗЕЙ" class="lobby-section-label"/>
+                            <ui:VisualElement class="lobby-code-display-row">
+                                <ui:Label name="label-lobby-code" text="------" class="lobby-code-display"/>
+                                <ui:Button name="btn-copy-code" text="Копировать" class="menu-btn mp-btn-action"/>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mp-divider"/>
+                        <ui:VisualElement class="mp-section">
+                            <ui:Label text="ЭКИПАЖ В ЛОББИ" class="lobby-section-label"/>
+                            <ui:ScrollView name="lobby-player-list" class="lobby-player-list"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="lobby-btn-row">
+                            <ui:Button name="btn-start-game" text="Начать игру" class="menu-btn mp-btn-primary lobby-btn-host-only"/>
+                            <ui:Button name="btn-leave-lobby" text="Покинуть лобби" class="menu-btn menu-btn-danger mp-btn-danger"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="network-status-root" picking-mode="Ignore" class="net-status-root">
+            <ui:VisualElement class="net-status-bar" picking-mode="Ignore">
+                <ui:VisualElement class="net-status-corner net-status-corner-tl"/>
+                <ui:VisualElement class="net-status-corner net-status-corner-tr"/>
+                <ui:VisualElement class="net-status-rows">
+                    <ui:VisualElement class="net-status-row">
+                        <ui:Label text="NET TELEM" class="net-status-row-label"/>
+                        <ui:Label name="label-net-headline" text="—" class="net-status-row-value net-status-row-value-headline"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="net-status-row">
+                        <ui:Label text="СОБЫТИЕ" class="net-status-row-label"/>
+                        <ui:Label name="label-net-event" text="—" class="net-status-row-value"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="net-status-row net-status-row-last">
+                        <ui:Label text="СЦЕНА" class="net-status-row-label"/>
+                        <ui:Label name="label-net-scene" text="—" class="net-status-row-value"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

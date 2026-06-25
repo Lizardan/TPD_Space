@@ -1,0 +1,66 @@
+---
+description: "Route @Docs to pinned Unity 6.5 and package documentation"
+alwaysApply: true
+---
+
+# Unity Docs (@Docs) — TPD_Space
+
+Pinned versions (see `Packages/manifest.json` and `.cursor/docs-sources.json`):
+Unity **6000.5**, NGO **2.12**, MPS **2.2**, Auth **3.3**, Input **1.19**, URP **17.5**, Transport **2.6**.
+
+## How this rule relates to other rules
+
+| Rule | Role |
+|------|------|
+| `unity-docs` (this) | **Where** to look in official @Docs |
+| `unity-networking`, `unity-input`, `unity-ui`, etc. | **How** to write code in this project |
+| `code-organization`, `unity-core` | Project structure and C# conventions |
+| Unity MCP | Live Editor: console, scenes, hierarchy |
+
+Do not duplicate coding patterns from other rules here. Use @Docs for official API and package behavior only.
+
+## Priority order
+
+1. **Project code** (`Assets/Game/`) and applicable `.cursor/rules/` — default for implementation and refactors.
+2. **Unity MCP** — when debugging runtime, scenes, or Editor console.
+3. **@Docs** — when official API, package behavior, or version-specific syntax is needed.
+
+## Which @Docs to use
+
+| Topic | @Docs name |
+|-------|------------|
+| Netcode, RPC, NetworkVariable, NGO scene management | `NGO 2.12` |
+| Sessions, join code, Relay/Lobby via MPS, multiplayer services | `Unity Multiplayer Services SDK` |
+| MPS scripting API (`com.unity.services.multiplayer`) | `MPS Package API 2.2` |
+| UGS sign-in, tokens, anonymous auth | `Unity Authentication 3.3` |
+| Input actions, PlayerInput, bindings | `Input System 1.19` |
+| URP scripting API (`Universal.*`, render features) | `URP 17.5 API` |
+| URP setup, renderer assets, volume profiles | `Unity 6.5 Manual` |
+| Unity Transport, relay connection low-level | `Unity Transport 2.6` |
+| General Unity editor, UI Toolkit, scripting concepts | `Unity 6.5 Manual` |
+| `UnityEngine.*` class reference | `Unity 6.5 Manual` (ScriptReference not indexed in Docs) |
+
+Combine at most **1–2** @Docs per task (e.g. NGO + MPS for lobby/networking).
+
+## Do NOT use @Docs when
+
+- Renaming, formatting, or small edits in existing project scripts.
+- The answer is in project files or Unity MCP console output.
+- A scoped rule already covers project convention (`unity-ui`, `unity-networking`, …).
+
+## Deprecated — do not reference
+
+- Standalone **Relay**, **Lobby**, or **Matchmaker** packages/docs — use **`com.unity.services.multiplayer`** and **Unity Multiplayer Services SDK**.
+- Separate packages `com.unity.services.relay` / `com.unity.services.lobby` / `com.unity.services.matchmaker` — never add to `manifest.json`.
+
+## MPS policy (project standard)
+
+All UGS multiplayer (sessions, join codes, Relay, lobby lists) goes through **MPS**:
+
+1. **Preferred**: Sessions API (`MultiplayerService`, `SessionOptions`, `WithRelayNetwork()`).
+2. **Allowed**: `RelayService` / `LobbyService` namespaces from the same MPS package (legacy manual wiring).
+3. **Forbidden**: standalone Relay/Lobby packages or their standalone documentation sites.
+
+## After package upgrades
+
+Update this rule and `.cursor/docs-sources.json` when `Packages/manifest.json` versions change.

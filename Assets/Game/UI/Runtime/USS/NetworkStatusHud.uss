@@ -1,0 +1,97 @@
+.net-status-root {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: auto;
+    height: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 12px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.net-status-bar {
+    position: relative;
+    width: 760px;
+    max-width: 92%;
+    margin: 0;
+    padding: 10px 14px 11px 14px;
+    background-color: rgba(0, 10, 22, 0.9);
+    border-width: 1px;
+    border-color: rgba(0, 240, 255, 0.32);
+    border-left-width: 3px;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.net-status-corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: rgb(0, 240, 255);
+    border-width: 2px;
+}
+
+.net-status-corner-tl {
+    left: -1px;
+    top: -1px;
+    border-right-width: 0;
+    border-bottom-width: 0;
+}
+
+.net-status-corner-tr {
+    right: -1px;
+    top: -1px;
+    border-left-width: 0;
+    border-bottom-width: 0;
+}
+
+.net-status-rows {
+    flex-direction: column;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.net-status-row {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    min-height: 22px;
+    margin-bottom: 6px;
+}
+
+.net-status-row-last {
+    margin-bottom: 0;
+}
+
+.net-status-row-label {
+    width: 92px;
+    min-width: 92px;
+    max-width: 92px;
+    font-size: 10px;
+    color: rgba(255, 140, 40, 0.75);
+    letter-spacing: 1px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.net-status-row-value {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    font-size: 12px;
+    color: rgba(200, 230, 245, 0.94);
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.net-status-row-value-headline {
+    color: white;
+    -unity-font-style: bold;
+}

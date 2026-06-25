@@ -1,5 +1,5 @@
 ---
-description: "Guidelines for working with the New Input System in Unity 6.2"
+description: "Guidelines for working with the New Input System in Unity 6.5"
 globs: ["**/Input*.cs", "**/Player*.cs", "**/*Controller*.cs"]
 alwaysApply: false
 ---

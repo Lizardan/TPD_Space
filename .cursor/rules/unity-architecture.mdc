@@ -1,3 +1,14 @@
 ---
 alwaysApply: true
 ---
+
+# Architecture — TPD_Space
+
+## Multiplayer stack
+
+- **Transport**: Unity Transport (UTP) with Relay via MPS.
+- **Networking**: Netcode for GameObjects (server-authoritative gameplay).
+- **Services**: Unity Multiplayer Services (`com.unity.services.multiplayer`) — Relay, Lobby, Sessions in one package.
+- **Auth**: Unity Authentication before any MPS call.
+
+New session/lobby code: `MultiplayerSessionService` with MPS **Sessions API**. See `unity-networking.mdc` for patterns and `unity-docs.mdc` for @Docs routing.

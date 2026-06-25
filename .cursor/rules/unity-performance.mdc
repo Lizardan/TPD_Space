@@ -55,7 +55,7 @@ public class PerformanceExample : MonoBehaviour
 
 ## Object Pooling (UnityEngine.Pool)
 
-**Unity 6.2 Note:** Do not write custom Queue-based pools. Use the native `UnityEngine.Pool` API.
+**Unity 6.5 Note:** Do not write custom Queue-based pools. Use the native `UnityEngine.Pool` API.
 
 ```
 using UnityEngine;
@@ -119,7 +119,7 @@ public class Bullet : MonoBehaviour
 
 ## Addressables (NOT Resources)
 
-**Unity 6.2 Note:** Use `Awaitable` instead of `System.Threading.Tasks`.
+**Unity 6.5 Note:** Use `Awaitable` instead of `System.Threading.Tasks`.
 
 ```
 using UnityEngine;

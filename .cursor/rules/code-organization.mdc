@@ -8,7 +8,7 @@ alwaysApply: true
 
 ```
 Assets/
-├── !_Project/                   # Main project content (! keeps it at top)
+├── Game/                        # Main project content
 │   ├── Art/
 │   │   ├── Materials/
 │   │   ├── Models/
@@ -280,3 +280,22 @@ namespace YourCompany.DOTS.Aspects
 - Use separate assemblies for test code
 - Create TestUtilities assembly for shared test helpers
 - Write tests for critical gameplay systems
+
+## New Project Setup (portable rules)
+
+Copy into a new Unity project:
+
+| What to copy | Required | Notes |
+|--------------|----------|-------|
+| `.cursor/rules/` | Yes | All `.mdc` rules — main standard |
+| `.cursorrules` | Optional | Only for ✨ commit message button (Russian) |
+| `Assets/Game/` folder tree | No | Recreate structure; rules describe the template |
+
+After copy, per project:
+
+1. Create `Assets/Game/` with the folder tree from this document.
+2. Replace `YourCompany.*` / `TPD.Space.*` namespaces and asmdef names.
+3. Keep `com.unity.ai.assistant` at `2.6.0-pre.1` if using Unity MCP (see project history).
+4. Configure `relay_win.exe` in user `~/.cursor/mcp.json` (not in repo).
+
+Rules alone are enough for AI behavior; folder structure and asmdefs are created per project.

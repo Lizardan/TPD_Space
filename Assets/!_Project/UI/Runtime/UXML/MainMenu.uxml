@@ -1,6 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:VisualElement name="MainContainer" class="container">
-        <ui:Label text="TPD Space" class="title" />
-        <ui:Label text="Project ready" class="subtitle" />
-    </ui:VisualElement>
-</ui:UXML>

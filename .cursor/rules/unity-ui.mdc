@@ -9,7 +9,7 @@ alwaysApply: false
 ## Project Structure
 
 ```
-Assets/
+Assets/Game/
 ├── UI/
 │   ├── Runtime/
 │   │   ├── Controllers/
@@ -346,7 +346,7 @@ namespace UI.Runtime.Controllers
 }
 ```
 
-## World Space UI (Unity 6.2+)
+## World Space UI (Unity 6.5+)
 
 ```
 using UnityEngine;

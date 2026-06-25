@@ -5,7 +5,7 @@ alwaysApply: false
 
 # Unity Test Framework Guidelines
 
-When writing tests in Unity 6.2, adhere to the **AAA (Arrange, Act, Assert)** pattern and use the **Constraint Model** for assertions (`Assert.That`). This ensures readability and maintainability.
+When writing tests in Unity 6.5, adhere to the **AAA (Arrange, Act, Assert)** pattern and use the **Constraint Model** for assertions (`Assert.That`). This ensures readability and maintainability.
 
 ## 1. Assembly Definition Requirement
 Ensure your test script is located in a folder with an `.asmdef` (Assembly Definition) file that:

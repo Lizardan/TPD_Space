@@ -1,0 +1,22 @@
+{
+    "name": "TPD.Space.Editor",
+    "rootNamespace": "TPD.Space.Editor",
+    "references": [
+        "TPD.Space.Core",
+        "TPD.Space.Gameplay",
+        "TPD.Space.UI",
+        "Unity.Netcode.Runtime",
+        "Unity.Netcode.Components"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

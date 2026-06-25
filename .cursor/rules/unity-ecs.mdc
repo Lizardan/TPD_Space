@@ -3,7 +3,7 @@ description: "DOTS, ECS, Job System, Burst, ISystem, IJobEntity"
 alwaysApply: false
 ---
 
-# Unity ECS & DOTS (Unity 6.2+)
+# Unity ECS & DOTS (Unity 6.5+)
 
 ## Core Principles
 

@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Game/UI/Runtime/USS/StationHud.uss?fileID=7433441132597879392&amp;guid=b8c9d0e1f2a30415263748596a7b8c9d&amp;type=3#StationHud"/>
+    <ui:VisualElement name="flight-hud-root" picking-mode="Ignore" class="flight-hud-root">
+        <ui:VisualElement name="flight-hud-banner" picking-mode="Position" class="flight-hud-banner">
+            <ui:Label text="В ПОЛЁТЕ // MISSION ACTIVE" class="flight-hud-title"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

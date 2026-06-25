@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f60718293a4b5c6d7e8f10, type: 3}
+  m_Name: NetworkStatusHudSettings
+  m_EditorClassIdentifier: TPD.Space.UI::TPD.Space.UI.NetworkStatusHudSettings
+  _panelSettings: {fileID: 11400000, guid: d7e8f9a0b1c24356a7b8c9d0e1f2a3b4, type: 2}
+  _layout: {fileID: 9197481963319205126, guid: f4a5b6c7d8e90718293a4b5c6d7e8f04, type: 3}
+  _stylesheet: {fileID: 7433441132597879392, guid: f5a6b7c8d9ea0718293a4b5c6d7e8f05, type: 3}

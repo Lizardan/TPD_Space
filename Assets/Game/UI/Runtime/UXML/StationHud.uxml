@@ -1,0 +1,38 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Game/UI/Runtime/USS/StationHud.uss?fileID=7433441132597879392&amp;guid=b8c9d0e1f2a30415263748596a7b8c9d&amp;type=3#StationHud"/>
+    <ui:VisualElement name="station-hud-root" picking-mode="Ignore" class="station-hud-root">
+        <ui:VisualElement name="station-crew-panel" picking-mode="Position" class="station-panel station-crew-panel">
+            <ui:VisualElement class="station-panel-header">
+                <ui:Label text="ОРБИТАЛЬНАЯ СТАНЦИЯ" class="station-panel-tag"/>
+                <ui:Label text="ЭКИПАЖ" class="station-panel-title"/>
+                <ui:VisualElement class="station-panel-line"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="station-crew-stats">
+                <ui:VisualElement class="station-stat-chip">
+                    <ui:Label text="НА БОРТУ" class="station-stat-label"/>
+                    <ui:Label name="station-crew-count" text="0 / 4" class="station-stat-value"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="station-stat-chip station-stat-chip-accent">
+                    <ui:Label text="СТАТУС" class="station-stat-label"/>
+                    <ui:Label name="station-status" text="ОЖИДАНИЕ" class="station-stat-value"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="ПИЛОТЫ В СЕССИИ" class="station-section-label"/>
+            <ui:ScrollView name="station-crew-list" class="station-crew-list"/>
+            <ui:Label name="station-hint" text="ПКМ — перемещение  //  Корабль — посадка" class="station-hint"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="station-code-panel" picking-mode="Position" class="station-panel station-code-panel">
+            <ui:VisualElement class="station-panel-header">
+                <ui:Label text="СВЯЗЬ С ЭКИПАЖЕМ" class="station-panel-tag"/>
+                <ui:Label text="КОД СЕССИИ" class="station-panel-title"/>
+                <ui:VisualElement class="station-panel-line"/>
+            </ui:VisualElement>
+            <ui:Button name="btn-station-copy-code" class="station-code-button">
+                <ui:Label name="station-join-code" text="------" class="station-hud-code"/>
+            </ui:Button>
+            <ui:Label text="Нажмите, чтобы скопировать и отправить другу" class="station-copy-hint"/>
+            <ui:Label name="station-copy-toast" text="" class="station-copy-toast station-copy-toast-hidden"/>
+            <ui:Button name="btn-station-start" text="Старт полёта" class="menu-btn station-hud-start station-hud-start-hidden"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

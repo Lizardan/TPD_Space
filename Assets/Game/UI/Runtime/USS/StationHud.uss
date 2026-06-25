@@ -1,0 +1,332 @@
+/* In-game station HUD — crew roster (left) + session code (right) */
+
+:root {
+    --cyan: rgb(0, 240, 255);
+    --cyan-dim: rgba(0, 240, 255, 0.35);
+    --amber: rgb(255, 140, 40);
+    --amber-dim: rgba(255, 140, 40, 0.55);
+    --bg-panel: rgba(4, 14, 28, 0.92);
+    --text-dim: rgba(180, 220, 240, 0.55);
+}
+
+.station-hud-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.station-panel {
+    position: absolute;
+    width: 340px;
+    max-width: 38%;
+    min-width: 260px;
+    padding: 18px 20px;
+    background-color: var(--bg-panel);
+    border-width: 1px;
+    border-color: var(--cyan-dim);
+    border-left-width: 3px;
+    flex-direction: column;
+    flex-shrink: 0;
+    opacity: 0;
+    transition-duration: 0.45s;
+    transition-property: opacity, translate;
+}
+
+.station-crew-panel {
+    top: 24px;
+    left: 24px;
+    translate: -16px 0;
+}
+
+.station-code-panel {
+    top: 24px;
+    right: 24px;
+    translate: 16px 0;
+}
+
+.station-crew-panel.station-hud-panel-visible,
+.station-code-panel.station-hud-panel-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.station-panel-header {
+    margin-bottom: 14px;
+    flex-direction: column;
+}
+
+.station-panel-tag {
+    font-size: 10px;
+    color: var(--amber-dim);
+    letter-spacing: 4px;
+    -unity-font-style: bold;
+    margin-bottom: 2px;
+}
+
+.station-panel-title {
+    font-size: 18px;
+    color: white;
+    -unity-font-style: bold;
+    letter-spacing: 4px;
+}
+
+.station-panel-line {
+    height: 1px;
+    margin-top: 10px;
+    background-color: var(--cyan);
+    opacity: 0.45;
+}
+
+.station-crew-stats {
+    flex-direction: row;
+    margin-bottom: 14px;
+}
+
+.station-stat-chip {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-right: 8px;
+    padding: 10px 12px;
+    background-color: rgba(0, 16, 32, 0.75);
+    border-width: 1px;
+    border-color: rgba(0, 240, 255, 0.18);
+    flex-direction: column;
+}
+
+.station-stat-chip-accent {
+    margin-right: 0;
+    border-color: rgba(255, 140, 40, 0.35);
+}
+
+.station-stat-label {
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+}
+
+.station-stat-value {
+    font-size: 16px;
+    color: var(--cyan);
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+}
+
+.station-stat-chip-accent .station-stat-value {
+    color: var(--amber);
+    font-size: 13px;
+}
+
+.station-section-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.station-crew-list {
+    width: 100%;
+    min-height: 96px;
+    max-height: 220px;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    background-color: rgba(0, 10, 22, 0.7);
+    border-width: 1px;
+    border-color: rgba(0, 240, 255, 0.15);
+    flex-direction: column;
+}
+
+.station-crew-line {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    padding-left: 4px;
+    border-left-width: 2px;
+    border-left-color: rgba(0, 240, 255, 0.25);
+    padding-top: 2px;
+    padding-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.station-crew-line-host {
+    color: var(--cyan);
+    border-left-color: var(--cyan);
+}
+
+.station-crew-line-self {
+    color: white;
+}
+
+.station-crew-line-ship {
+    color: var(--amber-dim);
+}
+
+.station-hint {
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    white-space: normal;
+    opacity: 0.75;
+}
+
+.station-code-button {
+    width: 100%;
+    height: 56px;
+    margin-bottom: 8px;
+    padding: 0;
+    background-color: rgba(0, 240, 255, 0.06);
+    border-width: 1px;
+    border-color: var(--cyan);
+    border-left-width: 3px;
+    align-items: center;
+    justify-content: center;
+    transition-duration: 0.2s;
+    transition-property: background-color, scale;
+}
+
+.station-code-button:hover {
+    background-color: rgba(0, 240, 255, 0.14);
+    scale: 1.01 1.01;
+}
+
+.station-code-button:active {
+    scale: 0.98 0.98;
+}
+
+.station-hud-code {
+    font-size: 28px;
+    color: var(--cyan);
+    -unity-font-style: bold;
+    letter-spacing: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-align: middle-center;
+}
+
+.station-copy-hint {
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.station-copy-toast {
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    -unity-text-align: middle-center;
+    opacity: 1;
+    transition-duration: 0.25s;
+    transition-property: opacity;
+}
+
+.station-copy-toast-hidden {
+    opacity: 0;
+    height: 0;
+    margin-bottom: 0;
+    display: none;
+}
+
+.station-copy-toast-visible {
+    display: flex;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.station-hud-start {
+    margin-top: 4px;
+    height: 44px;
+    min-height: 44px;
+    display: none;
+}
+
+.station-hud-start-visible {
+    display: flex;
+}
+
+.station-hud-start-hidden {
+    display: none;
+}
+
+.station-hud-start-enter {
+    opacity: 0;
+    translate: 0 8px;
+    transition-duration: 0.35s;
+    transition-property: opacity, translate;
+}
+
+.station-hud-start-enter-active {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.flight-hud-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.flight-hud-banner {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    translate: -50% 0;
+    padding: 12px 28px;
+    background-color: var(--bg-panel);
+    border-width: 1px;
+    border-color: var(--cyan-dim);
+    border-left-width: 3px;
+    opacity: 0;
+    transition-duration: 0.5s;
+    transition-property: opacity, translate;
+}
+
+.flight-hud-banner-visible {
+    opacity: 1;
+    translate: -50% 0;
+}
+
+.flight-hud-title {
+    font-size: 14px;
+    color: var(--cyan);
+    letter-spacing: 5px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.menu-btn {
+    height: 48px;
+    margin-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: rgba(0, 240, 255, 0.08);
+    border-width: 1px;
+    border-color: var(--cyan-dim);
+    border-left-width: 3px;
+    color: white;
+    font-size: 14px;
+    letter-spacing: 3px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    transition-duration: 0.2s;
+    transition-property: background-color, border-color, color;
+}
+
+.menu-btn:hover {
+    background-color: rgba(0, 240, 255, 0.18);
+    border-color: var(--cyan);
+    color: var(--cyan);
+}

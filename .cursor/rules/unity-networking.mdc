@@ -76,10 +76,71 @@ public class NetworkPlayer : NetworkBehaviour
         }
     }
     
-    [ClientRpc]
-    public void PlayEffectClientRpc()
+    [Rpc(SendTo.Clients)]
+    public void PlayEffectRpc()
     {
         // Play visual/audio effect on all clients
     }
 }
 ```
+
+## Unity Multiplayer Services (MPS) — REQUIRED
+
+⚠️ **Relay, Lobby, and Matchmaker are part of `com.unity.services.multiplayer` only.**
+
+### Package policy
+
+- ✅ **DO**: Use `com.unity.services.multiplayer` (already in `Packages/manifest.json`).
+- ❌ **DON'T**: Add standalone `com.unity.services.relay`, `com.unity.services.lobby`, or `com.unity.services.matchmaker`.
+- ❌ **DON'T**: Follow standalone Relay/Lobby SDK docs — use **Unity Multiplayer Services SDK** (@Docs).
+
+`RelayService`, `LobbyService`, and Sessions API all ship inside the MPS package. Namespaces `Unity.Services.Relay` and `Unity.Services.Lobbies` are subservices of MPS, not separate packages.
+
+### Preferred API: Sessions
+
+For **new** lobby/host/join flows, use the unified Sessions API:
+
+```
+using Unity.Services.Multiplayer;
+
+// Host
+var options = new SessionOptions { MaxPlayers = 4 }.WithRelayNetwork();
+var session = await MultiplayerService.Instance.CreateSessionAsync(options);
+// session.Code — join code for clients
+
+// Join
+await MultiplayerService.Instance.JoinSessionByCodeAsync(joinCode);
+```
+
+Sessions handle lobby creation, Relay allocation, and NGO connection setup in one flow.
+
+Sessions handle lobby creation, Relay allocation, and NGO connection setup in one flow via `MultiplayerSessionService`.
+
+MPS requires UGS Authentication (`com.unity.services.authentication`) before any session/lobby call.
+
+## RPC syntax (NGO 2.12)
+
+NGO 2.x unified RPC attributes. Use `[Rpc]` for **new** code:
+
+| Intent | Attribute |
+|--------|-----------|
+| Client → Server | `[Rpc(SendTo.Server)]` |
+| Client → Server (any client, not only owner) | `[Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]` |
+| Server → all clients | `[Rpc(SendTo.Clients)]` |
+| Server → specific client | `[Rpc(SendTo.SpecifiedInParams)]` + `RpcParams` |
+
+```
+// ✅ DO: unified [Rpc] (NGO 2.12+)
+[Rpc(SendTo.Server)]
+private void SetDestinationRpc(Vector3 worldPosition) { ... }
+
+[Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+public void RequestLaunchRpc(ulong requesterId) { ... }
+
+[Rpc(SendTo.Clients)]
+private void PlayEffectRpc() { ... }
+
+// ⚠️ LEGACY: [ServerRpc] / [ClientRpc] still compile but avoid in new code
+```
+
+Project uses `MultiplayerSessionService` with MPS Sessions API — see `Assets/Game/Scripts/Runtime/Core/Networking/`.

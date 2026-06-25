@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Game/UI/Runtime/USS/NetworkStatusHud.uss?fileID=7433441132597879392&amp;guid=f5a6b7c8d9ea0718293a4b5c6d7e8f05&amp;type=3#NetworkStatusHud"/>
+    <ui:VisualElement name="network-status-root" picking-mode="Ignore" class="net-status-root">
+        <ui:VisualElement class="net-status-bar" picking-mode="Ignore">
+            <ui:VisualElement class="net-status-corner net-status-corner-tl"/>
+            <ui:VisualElement class="net-status-corner net-status-corner-tr"/>
+            <ui:VisualElement class="net-status-rows">
+                <ui:VisualElement class="net-status-row">
+                    <ui:Label text="NET TELEM" class="net-status-row-label"/>
+                    <ui:Label name="label-net-headline" text="—" class="net-status-row-value net-status-row-value-headline"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="net-status-row">
+                    <ui:Label text="СОБЫТИЕ" class="net-status-row-label"/>
+                    <ui:Label name="label-net-event" text="—" class="net-status-row-value"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="net-status-row net-status-row-last">
+                    <ui:Label text="СЦЕНА" class="net-status-row-label"/>
+                    <ui:Label name="label-net-scene" text="—" class="net-status-row-value"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,100 @@
+{
+  "unityEditor": "6000.5",
+  "note": "Cursor Docs: Settings → Indexing & Docs → Add Doc. Versions from Packages/manifest.json. Unity 6+ multiplayer: use MPS SDK, not standalone Relay/Lobby docs.",
+  "sources": [
+    {
+      "name": "Unity 6.5 Manual",
+      "status": "indexed",
+      "entrypoint": "https://docs.unity3d.com/6000.5/Documentation/Manual/",
+      "prefix": "https://docs.unity3d.com/6000.5/Documentation/Manual/"
+    },
+    {
+      "name": "NGO 2.12",
+      "status": "indexed",
+      "package": "com.unity.netcode.gameobjects@2.12.0",
+      "entrypoint": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.12/manual/index.html",
+      "prefix": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.12/"
+    },
+    {
+      "name": "Unity Multiplayer Services SDK",
+      "status": "indexed",
+      "package": "com.unity.services.multiplayer@2.2.3",
+      "replaces": ["Unity Relay", "Unity Lobby", "Unity Multiplayer Sessions"],
+      "entrypoint": "https://docs.unity.com/en-us/mps-sdk",
+      "prefix": "https://docs.unity.com/en-us/mps-sdk"
+    },
+    {
+      "name": "MPS Package API 2.2",
+      "status": "indexed",
+      "package": "com.unity.services.multiplayer@2.2.3",
+      "note": "Scripting API only; manual redirects to docs.unity.com",
+      "entrypoint": "https://docs.unity3d.com/Packages/com.unity.services.multiplayer@2.2/api/index.html",
+      "prefix": "https://docs.unity3d.com/Packages/com.unity.services.multiplayer@2.2/"
+    },
+    {
+      "name": "Unity Authentication 3.3",
+      "status": "indexed",
+      "package": "com.unity.services.authentication@3.3.3",
+      "entrypoint": "https://docs.unity.com/authentication/",
+      "prefix": "https://docs.unity.com/authentication/"
+    },
+    {
+      "name": "Input System 1.19",
+      "status": "indexed",
+      "package": "com.unity.inputsystem@1.19.0",
+      "entrypoint": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/index.html",
+      "prefix": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/"
+    },
+    {
+      "name": "URP 17.5 API",
+      "status": "indexed",
+      "package": "com.unity.render-pipelines.universal@17.5.0",
+      "note": "API only; URP manual indexing failed — use Unity 6.5 Manual for setup/volumes",
+      "entrypoint": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.5/api/index.html",
+      "prefix": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.5/"
+    },
+    {
+      "name": "Unity Transport 2.6",
+      "status": "indexed",
+      "package": "com.unity.transport@2.6.0",
+      "entrypoint": "https://docs.unity3d.com/Packages/com.unity.transport@2.6/manual/index.html",
+      "prefix": "https://docs.unity3d.com/Packages/com.unity.transport@2.6/"
+    }
+  ],
+  "not_indexed": [
+    {
+      "name": "Unity 6.5 API",
+      "reason": "ScriptReference too large — Cursor Docs indexing fails",
+      "fallback": "Unity 6.5 Manual",
+      "url": "https://docs.unity3d.com/6000.5/Documentation/ScriptReference/"
+    },
+    {
+      "name": "URP 17.5 Manual",
+      "reason": "Package manual tree too large — use URP 17.5 API + Unity 6.5 Manual",
+      "fallback": "URP 17.5 API",
+      "url": "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.5/manual/index.html"
+    }
+  ],
+  "deprecated_do_not_add": [
+    {
+      "name": "Unity Relay (standalone)",
+      "reason": "Unity 6+ new projects: use Multiplayer Services SDK",
+      "url": "https://docs.unity.com/relay/"
+    },
+    {
+      "name": "Unity Lobby (standalone)",
+      "reason": "Merged into Multiplayer Services SDK sessions API",
+      "url": "https://docs.unity.com/lobby/"
+    },
+    {
+      "name": "MPS package manual only",
+      "reason": "Manual page says 'consult online documentation' — empty shell",
+      "url": "https://docs.unity3d.com/Packages/com.unity.services.multiplayer@2.2/manual/"
+    },
+    {
+      "name": "Standalone Relay SDK tutorials",
+      "reason": "Marked deprecated on Relay docs; use MPS + NGO tutorial",
+      "url": "https://docs.unity.com/relay/ (deprecated Relay SDK sections)"
+    }
+  ]
+}
